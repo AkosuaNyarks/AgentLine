@@ -7,6 +7,8 @@ from openai import OpenAI
 from tools_schema import TOOLS as TOOL_SCHEMAS
 from system_prompt import build_system_prompt
 
+GREETING ="Thank you for calling Skin First Dermatology Clinic, this is Carl. How can I help you today?"
+
 TOOL_FUNCTIONS ={
     "verify_patient": clinic_tools.verify_patient,
     "find_doctor":clinic_tools.find_doctor,
@@ -28,6 +30,7 @@ def handle_turn(conversations,caller_text):
     while True:
         response = client.responses.create(
             model=MODEL,
+            reasoning={"effort": "none"},
             instructions=build_system_prompt(),
             tools=TOOL_SCHEMAS,
             input=conversations
@@ -52,7 +55,7 @@ def handle_turn(conversations,caller_text):
 
 
 
-GREETING ="Thank you for calling Skin First Dermatology Clinic, this is Carl. How can I help you today?"
+
 def main():
     conversations = [{"role" : "assistant", "content": GREETING}]
     print("CARL: " ,GREETING)
